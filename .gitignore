@@ -1,0 +1,34 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Notebook cache
+.ipynb_checkpoints/
+
+# OS metadata
+.DS_Store
+
+# Logs and local outputs
+*.log
+runs/
+outputs/
+results/
+
+# Large model artifacts
+*.pth
+*.pt
+*.tar
+*.zip
+*.safetensors
+
+# Local envs
+.venv/
+venv/
+.env
+
+# Private participant data — never commit
+subject_map.json
+attribute_id_map.json
+
+# Local artifacts (datasets, checkpoints, results)
+artifacts/
