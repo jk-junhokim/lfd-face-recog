@@ -1,11 +1,17 @@
-# LFD: Lensless Face Recognition
+# LFD: Enabling Real-World Lensless Face Recognition with a Large-Scale Dataset
 
-Code release for the LFD (Lensless Face Detection and recognition) project:
-privacy-preserving face detection and verification directly from lensless
+**[ICCP 2026]** &nbsp;|&nbsp; [Project Page](https://jk-junhokim.github.io/lfd_lensless_face_recog/) &nbsp;|&nbsp; [Paper](#) &nbsp;|&nbsp; [Dataset Request](#)
+
+> Junho Kim, Salman S. Khan, Sara Wan, Tomi Kuye, Ashok Veeraraghavan  
+> Rice University ECE Department
+
+Code release for the LFD project: a large-scale real-world lensless face dataset
+paired with a full pipeline for face detection and verification directly from lensless
 camera captures. A FlatNet-style reconstruction network, a FlatRCNN face
 detector, and a SENet-based recognition model are trained end-to-end over a
 differentiable lensless imaging forward model, then finetuned and evaluated
-on real prototype captures (FlatFace dataset).
+on real prototype captures (LFD dataset: 21,080 images across 3 lensless devices,
+104+ subjects, indoor/outdoor conditions).
 
 This repository contains everything needed to reproduce the paper pipeline:
 
@@ -146,9 +152,10 @@ participants.
 ## Citation
 
 ```bibtex
-@article{lfd_lensless_face,
-  title  = {LFD: Lensless Face Detection and Recognition},
-  author = {...},
-  year   = {2026},
+@inproceedings{kim2026lfd,
+  author    = {Kim, Junho and Khan, Salman S. and Wan, Sara and Kuye, Tomi and Veeraraghavan, Ashok},
+  title     = {{LFD}: Enabling Real-World Lensless Face Recognition with a Large-Scale Dataset},
+  booktitle = {Proceedings of the IEEE International Conference on Computational Photography (ICCP)},
+  year      = {2026},
 }
 ```
