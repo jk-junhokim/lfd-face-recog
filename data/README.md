@@ -38,7 +38,7 @@ python data/list_generation/reindex_captures.py \
 # webcam (lensed reference) images from the same sessions
 python data/list_generation/reindex_captures.py ... --prefix webcam
 
-# proto1 / MLA sessions captured as .tiff
+# prototype2 / MLA sessions captured as .tiff
 python data/list_generation/reindex_captures.py ... --convert-tiff
 ```
 
@@ -47,23 +47,23 @@ python data/list_generation/reindex_captures.py ... --convert-tiff
 Runs a trained FlatNet over every raw measurement and writes tone-mapped
 reconstructions. Presets pin the exact settings used for each prototype:
 
-| Preset   | PSF                           | Color calib | Output mapping        | Center shift |
-|----------|-------------------------------|-------------|-----------------------|--------------|
-| `proto2` | `psf_30cm_flatlens-v2_y16.tiff` | yes       | tone curve + γ=1.6    | none         |
-| `proto1` | `psf_30cm_flatlens-v1_y16.tiff` | no        | γ=1.3                 | none         |
-| `mla`    | `psf_mla.tiff`                  | no        | γ=1.3                 | +150 px horizontal |
+| Preset       | PSF                             | Color calib | Output mapping     | Center shift       |
+|--------------|---------------------------------|-------------|--------------------|--------------------|
+| `prototype1` | `psf_30cm_flatlens-v2_y16.tiff` | yes         | tone curve + γ=1.6 | none               |
+| `prototype2` | `psf_30cm_flatlens-v1_y16.tiff` | no          | γ=1.3              | none               |
+| `mla`        | `psf_mla.tiff`                  | no          | γ=1.3              | +150 px horizontal |
 
 ```bash
 python data/list_generation/generate_reconstructions.py \
-    --preset proto2 \
-    --checkpoint $LENSLESS_RECON_MODEL_ROOT/<flatnet_proto2_experiment>/best.tar \
+    --preset prototype1 \
+    --checkpoint $LENSLESS_RECON_MODEL_ROOT/<flatnet_prototype1_experiment>/best.tar \
     --psf <psf_root>/psf_30cm_flatlens-v2_y16.tiff \
     --input-root $LENSLESS_DATASET_ROOT/flatface_104 \
     --output-root $LENSLESS_DATASET_ROOT/flatface_fnrecons_colorcalib
 ```
 
-The proto2 color calibration matrix ships with this repository:
-`data/calibration/proto2_colorchecker_apr3caps_wiener1em5_affineest.mat`.
+The prototype1 color calibration matrix ships with this repository:
+`data/calibration/prototype1_colorchecker_apr3caps_wiener1em5_affineest.mat`.
 
 ## 3. Detect faces / training annotations (`split_generation/generate_annotations.py`)
 
@@ -72,7 +72,7 @@ Runs a trained FlatRCNN detector over the dataset and writes annotation rows
 
 ```bash
 python data/split_generation/generate_annotations.py \
-    --detect-checkpoint $LENSLESS_DETECT_MODEL_ROOT/<flatrcnn_proto2_experiment>/best.tar \
+    --detect-checkpoint $LENSLESS_DETECT_MODEL_ROOT/<flatrcnn_prototype1_experiment>/best.tar \
     --psf <psf_root>/psf_30cm_flatlens-v2_y16.tiff \
     --dataset-root $LENSLESS_DATASET_ROOT/flatface_104 \
     --subjects 1-30,75-104 \
@@ -90,7 +90,7 @@ over a capture-index category of the 188-captures-per-subject session layout
 ```bash
 python data/split_generation/generate_verification_pairs.py \
     --category hard --test-subjects 31-74 \
-    --output data/file_lists/evaluations/flatface4/hard.txt
+    --output data/file_lists/evaluations/prototype1/hard.txt
 ```
 
 `split_5folds.py` divides a pair file into non-overlapping folds for the
@@ -98,8 +98,8 @@ python data/split_generation/generate_verification_pairs.py \
 
 ```bash
 python data/split_generation/split_5folds.py \
-    --source data/file_lists/evaluations/flatface4/complete.txt \
-    --out-dir data/file_lists/evaluations/flatface4_5folds/complete
+    --source data/file_lists/evaluations/prototype1/complete.txt \
+    --out-dir data/file_lists/evaluations/prototype1_5folds/complete
 ```
 
 `split_train_val.py` performs the random 80/20 train/val split of an
@@ -117,8 +117,8 @@ python data/split_generation/split_train_val.py \
 - `train_lists/` — training image/annotation lists (WIDER FACE based detection
   lists and FlatFace annotation lists).
 - `evaluations/` — verification pair files per evaluation set
-  (`flatface4/complete|easy|hard|indoor|outdoor.txt`,
-  `flatface4_5folds/complete/fold_*.txt`, jasper/MLA variants, rebuttal sets).
+  (`prototype1/complete|easy|hard|indoor|outdoor.txt`,
+  `prototype1_5folds/complete/fold_*.txt`, jasper/MLA variants, rebuttal sets).
 - `mirflickr25k_*.txt` — background image lists for simulation augmentation.
 
 ## Notebook → script mapping
@@ -127,8 +127,8 @@ The original research notebooks were replaced by the scripts above:
 
 | Original notebook(s)                              | Script |
 |---------------------------------------------------|--------|
-| `gen_fnrecons_{proto1,proto2,mla,*newproto}.ipynb` | `list_generation/generate_reconstructions.py` |
-| `reindex_{proto1,proto2,proto2_webcam}.ipynb`      | `list_generation/reindex_captures.py` |
+| `gen_fnrecons_{prototype2,prototype1,mla,*newproto}.ipynb` | `list_generation/generate_reconstructions.py` |
+| `reindex_{prototype2,prototype1,prototype1_webcam}.ipynb`      | `list_generation/reindex_captures.py` |
 | `extract_bboxes*.ipynb`, `save_bboxes.ipynb`, `split_*_detect.ipynb` | `split_generation/generate_annotations.py` |
 | `split_flatface_*.ipynb`, `split_jasper*.ipynb`, `split_mla*.ipynb` (pair halves) | `split_generation/generate_verification_pairs.py` |
-| `split_flatface4_complete_5folds.ipynb`            | `split_generation/split_5folds.py` |
+| `split_prototype1_complete_5folds.ipynb`            | `split_generation/split_5folds.py` |

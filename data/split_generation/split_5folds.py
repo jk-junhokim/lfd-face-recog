@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Split a verification pair file into K non-overlapping folds.
 
-Replaces split_flatface4_complete_5folds.ipynb. Positive and negative pairs
+Replaces split_prototype1_complete_5folds.ipynb. Positive and negative pairs
 are separated, shuffled with a fixed seed, and distributed evenly across the
 folds; each fold file carries the standard '#<num_positive>' header.
 
 Usage:
     python data/split_generation/split_5folds.py \
-        --source data/file_lists/evaluations/flatface4/complete.txt \
-        --out-dir data/file_lists/evaluations/flatface4_5folds/complete \
+        --source data/file_lists/evaluations/prototype1/complete.txt \
+        --out-dir data/file_lists/evaluations/prototype1_5folds/complete \
         --num-folds 5
 """
 

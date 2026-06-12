@@ -8,8 +8,8 @@ import matplotlib.pyplot as plt
 # File paths and names
 pkl_files = {
     "RGB Lensed": "PATH_TO/roc_curves_pickle_phlatcam_results/lensed_detect_lensed_recog_lensed_v2/lfw_roc_test_clean_faces_FlatSENet.pkl",
-    "PhlatCam Simulation": "PATH_TO/roc_curves_pickle_phlatcam_results/sim_proto1_detect_proto1_recog_proto1_ijbcsmall_v2/lfw_roc_test_sim_flatsenet_proto1_v100_ijbcsmall.pkl",
-    "DiffuserCam Simulation": "PATH_TO/roc_curves_pickle_phlatcam_results/sim_diffuser_detect_proto2_recog_diffuser_ijbcsmall_v2/lfw_roc_test_sim_flatsenet_from_scratch_ijbcsmall_diffuser_v1.pkl",
+    "PhlatCam Simulation": "PATH_TO/roc_curves_pickle_phlatcam_results/sim_prototype2_detect_prototype2_recog_prototype2_ijbcsmall_v2/lfw_roc_test_sim_flatsenet_prototype2_v100_ijbcsmall.pkl",
+    "DiffuserCam Simulation": "PATH_TO/roc_curves_pickle_phlatcam_results/sim_diffuser_detect_prototype1_recog_diffuser_ijbcsmall_v2/lfw_roc_test_sim_flatsenet_from_scratch_ijbcsmall_diffuser_v1.pkl",
 }
 
 # Plot all ROC curves
@@ -43,8 +43,8 @@ from IPython.display import display
 # File paths and names (same as the plotting code)
 pkl_files = {
     "RGB Lensed": "PATH_TO/roc_curves_pickle_phlatcam_results/lensed_detect_lensed_recog_lensed_v2/lfw_roc_test_clean_faces_FlatSENet.pkl",
-    "DiffuserCam Simulation": "PATH_TO/roc_curves_pickle_phlatcam_results/sim_diffuser_detect_proto2_recog_diffuser_ijbcsmall_v2/lfw_roc_test_sim_flatsenet_from_scratch_ijbcsmall_diffuser_v1.pkl",
-    "PhlatCam Simulation": "PATH_TO/roc_curves_pickle_phlatcam_results/sim_proto1_detect_proto1_recog_proto1_ijbcsmall_v2/lfw_roc_test_sim_flatsenet_proto1_v100_ijbcsmall.pkl"
+    "DiffuserCam Simulation": "PATH_TO/roc_curves_pickle_phlatcam_results/sim_diffuser_detect_prototype1_recog_diffuser_ijbcsmall_v2/lfw_roc_test_sim_flatsenet_from_scratch_ijbcsmall_diffuser_v1.pkl",
+    "PhlatCam Simulation": "PATH_TO/roc_curves_pickle_phlatcam_results/sim_prototype2_detect_prototype2_recog_prototype2_ijbcsmall_v2/lfw_roc_test_sim_flatsenet_prototype2_v100_ijbcsmall.pkl"
 }
 
 # Initialize results list

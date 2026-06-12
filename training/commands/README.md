@@ -5,8 +5,8 @@ reviewing version notes and script behavior.
 
 ## Files
 
-- `eval_proto2_sim_final.sh`
-  - Simulated proto2-style verification (`eval_verification_sim.py`).
+- `eval_prototype1_sim_final.sh`
+  - Simulated prototype1-style verification (`eval_verification_sim.py`).
 - `eval_diffuser_custom_final.sh`
   - Diffuser custom verification configuration (`eval_verification_custom.py`).
 - `eval_lensed_baseline_final.sh`

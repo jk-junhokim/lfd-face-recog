@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 # File paths and names
 pkl_files = {
     "Diffuser Simulation Data Weights": "PATH_TO/diffuser_pair/recon_diffuser_detect_diffuser_recog_dffuser_test_diffuser_lfw/lfw_roc_test_sim_flatsenet_from_scratch_ijbcsmall_diffuser_v1.pkl",
-    "PhlatCam Real Data Weights": "PATH_TO/diffuser_pair/recon_diffuser_detect_diffuser_recog_real_test_diffuser_lfw/lfw_roc_test_Senet_flatface40ids_proto2.pkl",
+    "PhlatCam Real Data Weights": "PATH_TO/diffuser_pair/recon_diffuser_detect_diffuser_recog_real_test_diffuser_lfw/lfw_roc_test_Senet_flatface40ids_prototype1.pkl",
 }
 
 # Plot all ROC curves

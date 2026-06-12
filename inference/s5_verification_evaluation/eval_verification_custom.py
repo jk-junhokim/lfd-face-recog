@@ -506,7 +506,7 @@ def main():
                                     skip_detection=skip_detection)
                 extractor.eval()
                 
-            else: # FOR SIMULATION (PROTO2 ETC)
+            else: # FOR SIMULATION (PROTOTYPE1 ETC)
                 ut.mprint(f"## Lensed: {lensed}")
                 ut.mprint("## Extractor fwmodel: SimFromReal")
                 

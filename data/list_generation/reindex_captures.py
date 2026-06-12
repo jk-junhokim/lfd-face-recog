@@ -21,7 +21,7 @@ Usage:
     # webcam (lensed reference) captures from the same sessions
     python data/list_generation/reindex_captures.py ... --prefix webcam
 
-    # convert raw .tiff captures to .png while merging (proto1 / MLA flow)
+    # convert raw .tiff captures to .png while merging (prototype2 / MLA flow)
     python data/list_generation/reindex_captures.py ... --convert-tiff
 """
 

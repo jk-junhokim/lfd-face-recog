@@ -253,9 +253,9 @@ class FlatNetColorCalib(nn.Module):
 		psf = cv2.imread(opt.psf_path, -1) / 65535.0
 		psf_rgb = debayer(psf, opt.bayer_pattern)
   
-		# proto2 color calibration matrix shipped with the repository
+		# prototype1 color calibration matrix shipped with the repository
 		_default_calib = str(Path(__file__).resolve().parents[2] / 'data' / 'calibration' /
-		                     'proto2_colorchecker_apr3caps_wiener1em5_affineest.mat')
+		                     'prototype1_colorchecker_apr3caps_wiener1em5_affineest.mat')
 		coloraffine =  sio.loadmat(os.getenv('LENSLESS_COLOR_CALIB_MAT', _default_calib))
 		affine_est =  coloraffine['xest']
 		psf_rgb[:,:,0] = affine_est[0]*psf_rgb[:,:,0] + affine_est[3]

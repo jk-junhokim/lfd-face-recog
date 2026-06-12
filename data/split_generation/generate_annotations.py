@@ -13,7 +13,7 @@ training/s2_main (and the file lists released under data/file_lists/).
 Usage:
     # lensless (raw bayer) captures
     python data/split_generation/generate_annotations.py \
-        --detect-checkpoint <detect_model_root>/FlatRCNN_..._rawproc_proto2_v3/best.tar \
+        --detect-checkpoint <detect_model_root>/FlatRCNN_..._rawproc_prototype1_v3/best.tar \
         --psf <psf_root>/psf_30cm_flatlens-v2_y16.tiff \
         --dataset-root <dataset_root>/flatface_104 \
         --subjects 1-30,75-104 \

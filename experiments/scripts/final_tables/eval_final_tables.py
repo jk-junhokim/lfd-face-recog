@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Final-table face verification evaluation (paper Tables 2/5/6).
 
-Replaces the proto2final / proto1final / mlafinal notebooks. Evaluates a
+Replaces the prototype1final / prototype2final / mlafinal notebooks. Evaluates a
 recognition model on a verification pair file and saves ROC metrics
 (fpr/tpr/auc) as a pickle compatible with the visualization scripts and
 compile_attribute_table.py-style aggregation.
@@ -17,13 +17,13 @@ Model variants (select with --variant, override with --checkpoint):
 Evaluation sets (--eval-set) pick the released pair files and the matching
 reconstructed-faces dataset root:
 
-    flatface4  proto2 (LFD) evaluation, pairs data/file_lists/evaluations/flatface4
-    proto1     proto1 evaluation,       pairs data/file_lists/evaluations/proto1
-    mla        MLA evaluation,          pairs data/file_lists/evaluations/mla
+    prototype1  prototype1 (LFD) evaluation, pairs data/file_lists/evaluations/prototype1
+    prototype2  prototype2 evaluation,       pairs data/file_lists/evaluations/prototype2
+    mla         MLA evaluation,              pairs data/file_lists/evaluations/mla
 
 Usage:
     python experiments/scripts/final_tables/eval_final_tables.py \
-        --eval-set flatface4 --eval-type hard --variant lfd \
+        --eval-set prototype1 --eval-type hard --variant lfd \
         --file-root $LENSLESS_DATASET_EVAL_ROOT/flatface_detected_104
 """
 
@@ -48,12 +48,12 @@ PATHS = make_path_defaults(REPO_ROOT)
 # Recognition checkpoints used for the published tables, relative to
 # --recog-model-root (LENSLESS_RECOG_MODEL_ROOT).
 CHECKPOINT_REGISTRY = {
-    ("flatface4", "lfd"): "flatface_senet_60idsfull_finetuned_from_lensed_v100/best.tar",
-    ("flatface4", "simulated"): "proto2_senet_vggf2_from_lensed_v303/latestEpoch_59.tar",
-    ("flatface4", "standard"): "lensed_senet_vggf2_from_scratch_v100/best.tar",
-    ("proto1", "lfd"): "flatface_senet_60idsfull_finetuned_from_lensed_v100/best.tar",
-    ("proto1", "simulated"): "proto1_senet_vggf2_from_lensed_v303/latestEpoch_56.tar",
-    ("proto1", "standard"): "lensed_senet_vggf2_from_scratch_v100/best.tar",
+    ("prototype1", "lfd"): "flatface_senet_60idsfull_finetuned_from_lensed_v100/best.tar",
+    ("prototype1", "simulated"): "prototype1_senet_vggf2_from_lensed_v303/latestEpoch_59.tar",
+    ("prototype1", "standard"): "lensed_senet_vggf2_from_scratch_v100/best.tar",
+    ("prototype2", "lfd"): "flatface_senet_60idsfull_finetuned_from_lensed_v100/best.tar",
+    ("prototype2", "simulated"): "prototype2_senet_vggf2_from_lensed_v303/latestEpoch_56.tar",
+    ("prototype2", "standard"): "lensed_senet_vggf2_from_scratch_v100/best.tar",
     ("mla", "simulated"): "mla_v100/latestEpoch_59.tar",
     ("mla", "fcfd-flatnet"): "jasper_v101_flatnetrecons/best.tar",
     ("mla", "fcfd-closed"): "jasper_v100/latestEpoch_49.tar",
@@ -71,7 +71,7 @@ VARIANT_LABELS = {
 
 def parse_args():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--eval-set", choices=["flatface4", "proto1", "mla"], required=True)
+    parser.add_argument("--eval-set", choices=["prototype1", "prototype2", "mla"], required=True)
     parser.add_argument("--eval-type", required=True,
                         help="Pair file name under the eval-set folder, e.g. complete/easy/hard/indoor/outdoor.")
     parser.add_argument("--variant", choices=sorted(VARIANT_LABELS), required=True,

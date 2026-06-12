@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Cross-domain verification: lensless reconstruction vs standard (lensed) image.
 
-Replaces the proto2ToStandardEval / jasperToStandardEval notebooks. The first
+Replaces the prototype1ToStandardEval / jasperToStandardEval notebooks. The first
 image of every pair is loaded from the lensless reconstruction root, the
 second from the lensed (webcam) root, measuring the recognition gap between
 the two domains.
 
 Eval sets:
-    flatface  LFD proto2 captures; pair entries <subj>/meas_<i>.png are
+    flatface  LFD prototype1 captures; pair entries <subj>/meas_<i>.png are
               remapped to recon_<i>.png (lensless) and webcam_<i>.png (lensed)
     jasper    FCFD comparison data; pair entries are zero-padded raw indices
               resolved in both roots
@@ -46,7 +46,7 @@ PATHS = make_path_defaults(REPO_ROOT)
 
 CHECKPOINT_REGISTRY = {
     "lfd": "flatface_senet_60idsfull_finetuned_from_lensed_v100/best.tar",
-    "simulated": "proto2_senet_vggf2_from_lensed_v303/latestEpoch_59.tar",
+    "simulated": "prototype1_senet_vggf2_from_lensed_v303/latestEpoch_59.tar",
     "standard": "clean_faces_FlatSENet/best.tar",
     "fcfd-flatnet": "jasper_v101_flatnetrecons/best.tar",
     "fcfd-closed": "jasper_v100/latestEpoch_49.tar",

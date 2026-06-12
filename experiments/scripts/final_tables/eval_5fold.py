@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """5-fold face verification evaluation (final paper protocol).
 
-Replaces proto2final_5fold_complete.ipynb. Evaluates the three published
+Replaces prototype1final_5fold_complete.ipynb. Evaluates the three published
 model variants (standard / simulated / LFD) over the released 5-fold pair
 splits, reports per-fold and mean±std AUC, saves per-fold metrics pickles,
 and renders the mean-ROC figure with a std band.
@@ -43,7 +43,7 @@ REGISTRY = {
     },
     "simulated": {
         "label": "Simulated",
-        "ckpt": "proto2_senet_vggf2_from_lensed_v303/latestEpoch_59.tar",
+        "ckpt": "prototype1_senet_vggf2_from_lensed_v303/latestEpoch_59.tar",
         "load_senet_weights": False,
     },
     "lfd": {
@@ -57,7 +57,7 @@ REGISTRY = {
 def parse_args():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--eval-type", default="complete",
-                        help="5-fold split family under data/file_lists/evaluations/flatface4_5folds/.")
+                        help="5-fold split family under data/file_lists/evaluations/prototype1_5folds/.")
     parser.add_argument("--folds-dir", default=None,
                         help="Explicit folds directory; default resolves from --eval-type.")
     parser.add_argument("--num-folds", type=int, default=5)
@@ -101,7 +101,7 @@ def main():
     print(f"Device: {device}")
 
     folds_dir = args.folds_dir or str(
-        REPO_ROOT / "data" / "file_lists" / "evaluations" / "flatface4_5folds" / args.eval_type)
+        REPO_ROOT / "data" / "file_lists" / "evaluations" / "prototype1_5folds" / args.eval_type)
     fold_files = [os.path.join(folds_dir, f"fold_{k + 1}.txt") for k in range(args.num_folds)]
     for fp in fold_files:
         if not os.path.exists(fp):

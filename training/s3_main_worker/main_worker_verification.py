@@ -395,7 +395,7 @@ def main_worker_verification(gpu, ngpus_per_node, opt):
 				# else:
 				# 	ut.my_load_state_dict(pe, ckpt_recog['pe_state_dict'])
 
-			# For VGGFace2 simulation (USE FOR PROTO1, PROTO2 ETC)
+			# For VGGFace2 simulation (USE FOR PROTOTYPE2, PROTOTYPE1 ETC)
 			if opt.multiModel and not opt.diffuser:
 				ut.mprint('## Finetune FlatSENet: True')
 				ut.mprint('## Multimodel: True')
@@ -479,7 +479,7 @@ def main_worker_verification(gpu, ngpus_per_node, opt):
 			# 	fwdsep.load_state_dict(ckpt['fwd_state_dict'])
 			# 	ut.mprint('FWD Finetune from:' + checkpoint + '/' + opt.modelName)
     
-		# For VGGFace2 simulation from SCRATCH (USE FOR PROTO1, PROTO2 ETC)
+		# For VGGFace2 simulation from SCRATCH (USE FOR PROTOTYPE2, PROTOTYPE1 ETC)
 		elif opt.fwmodel == "SimulateFromReal" and not opt.finetune:
 			ut.mprint('## Finetune FlatSENet: False')
    

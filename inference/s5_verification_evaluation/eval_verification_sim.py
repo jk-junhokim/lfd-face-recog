@@ -103,9 +103,9 @@ def main():
     args = parser.parse_args()
 
     ckpt_path = args.file_root_detect + args.checkpoint_detect_name + '/'+ args.model_name
-    # e.g. sim_flatrcnn_proto1_v100/best.tar
+    # e.g. sim_flatrcnn_prototype2_v100/best.tar
     ckpt_recog_path = args.file_root_recog + args.checkpoint_recog_name + '/'+ args.model_name
-    # e.g. sim_flatsenet_proto1_v100_ijbcsmall/best.tar
+    # e.g. sim_flatsenet_prototype2_v100_ijbcsmall/best.tar
 
     class Extractor(nn.Module):
         def __init__(self, 

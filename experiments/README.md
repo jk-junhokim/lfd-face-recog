@@ -14,11 +14,11 @@ Verification AUC of one model variant on one evaluation set:
 
 ```bash
 python experiments/scripts/final_tables/eval_final_tables.py \
-    --eval-set flatface4 --eval-type hard --variant lfd \
+    --eval-set prototype1 --eval-type hard --variant lfd \
     --file-root $LENSLESS_DATASET_EVAL_ROOT/flatface_detected_104
 ```
 
-- `--eval-set` `flatface4` (proto2), `proto1`, `mla`
+- `--eval-set` `prototype1` (prototype1), `prototype2`, `mla`
 - `--eval-type` pair file name (`complete`, `easy`, `hard`, `indoor`, `outdoor`, ...)
 - `--variant` `lfd`, `simulated`, `standard`, `fcfd-flatnet`, `fcfd-closed`
 - `--checkpoint` overrides the built-in registry for ablations

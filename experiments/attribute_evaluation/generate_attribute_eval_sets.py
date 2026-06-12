@@ -55,7 +55,7 @@ def load_valid_annots(path: Path) -> dict[str, bool]:
 
 
 def all_subjects() -> list[str]:
-    # Matches split_flatface_proto2_detect.ipynb test_data subjects.
+    # Matches split_flatface_prototype1_detect.ipynb test_data subjects.
     return [str(x) for x in range(31, 75)]
 
 

@@ -23,7 +23,7 @@ Usage:
     python data/split_generation/generate_verification_pairs.py \
         --category hard \
         --test-subjects 31-74 \
-        --output data/file_lists/evaluations/flatface4/hard.txt
+        --output data/file_lists/evaluations/prototype1/hard.txt
 """
 
 import os

@@ -375,7 +375,7 @@ def main_worker_detection(gpu=None, ngpus_per_node=None, opt=None):
 	########################
 	if opt.checkpoint and not opt.finetune and not opt.diffuser: # Defaults to False
 		ut.mprint('Starting from a saved checkpoint')
-		checkpoint = os.path.join(data, opt.checkpoint) # sim_flatrcnn_proto2_v100
+		checkpoint = os.path.join(data, opt.checkpoint) # sim_flatrcnn_prototype1_v100
 		if opt.distributed: # Defaults to False
 			map_location = {'cuda:0': 'cuda:0', 'cuda:1': 'cuda:1'} if rank == 0 else {'cuda:0': 'cuda:1', 'cuda:1': 'cuda:0'}
 			# map_location = {'cuda:4': 'cuda:6'}

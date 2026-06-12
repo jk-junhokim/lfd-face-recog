@@ -8,14 +8,14 @@ center-cropped, reconstructed, tone-mapped, and written to
 
 Presets reproduce the exact configurations used for the released models:
 
-    proto2  FlatNet trained on proto2 captures; color calibration + tone curve
-    proto1  FlatNet trained on proto1 captures; gamma-only output mapping
-    mla     FlatNet trained on MLA captures; horizontal center shift +150 px
+    prototype1  FlatNet trained on prototype1 captures; color calibration + tone curve
+    prototype2  FlatNet trained on prototype2 captures; gamma-only output mapping
+    mla         FlatNet trained on MLA captures; horizontal center shift +150 px
 
 Usage:
     python data/list_generation/generate_reconstructions.py \
-        --preset proto2 \
-        --checkpoint <recon_model_root>/FlatNet_..._rawproc_proto2/best.tar \
+        --preset prototype1 \
+        --checkpoint <recon_model_root>/FlatNet_..._rawproc_prototype1/best.tar \
         --psf <psf_root>/psf_30cm_flatlens-v2_y16.tiff \
         --input-root <dataset_root>/flatface_104 \
         --output-root <dataset_root>/flatface_fnrecons_colorcalib
@@ -40,7 +40,7 @@ if str(SHARED_DIR) not in sys.path:
 
 
 PRESETS = {
-    "proto2": {
+    "prototype1": {
         "psf_name": "psf_30cm_flatlens-v2_y16.tiff",
         "color_calib": True,        # measurement color calibration
         "psf_color_calib": True,    # FlatNetColorCalib (calibrated PSF)
@@ -48,7 +48,7 @@ PRESETS = {
         "gamma": 1.6,
         "center_shift": (0, 0),
     },
-    "proto1": {
+    "prototype2": {
         "psf_name": "psf_30cm_flatlens-v1_y16.tiff",
         "color_calib": False,
         "psf_color_calib": False,
@@ -90,7 +90,7 @@ def parse_args():
                         help="Reconstruction output height/width (estimateH/W).")
     parser.add_argument("--color-calib-mat",
                         default=str(REPO_ROOT / "data" / "calibration" /
-                                    "proto2_colorchecker_apr3caps_wiener1em5_affineest.mat"),
+                                    "prototype1_colorchecker_apr3caps_wiener1em5_affineest.mat"),
                         help="Affine color calibration .mat (used when the preset enables calibration).")
     parser.add_argument("--no-color-calib", action="store_true",
                         help="Disable color calibration even if the preset enables it.")
