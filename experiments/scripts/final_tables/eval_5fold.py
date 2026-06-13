@@ -1,14 +1,22 @@
 #!/usr/bin/env python3
 """5-fold face verification evaluation (final paper protocol).
 
-Replaces prototype1final_5fold_complete.ipynb. Evaluates the three published
-model variants (standard / simulated / LFD) over the released 5-fold pair
-splits, reports per-fold and mean±std AUC, saves per-fold metrics pickles,
-and renders the mean-ROC figure with a std band.
+Replaces prototype1final_5fold_complete.ipynb / prototype2final notebooks.
+Evaluates the three published model variants (standard / simulated / LFD) over
+the released 5-fold pair splits, reports per-fold and mean±std AUC, saves
+per-fold metrics pickles, and renders the mean-ROC figure with a std band.
+
+The simulated checkpoint and the standard-baseline SENet-50 weights differ per
+prototype (selected with --eval-set), exactly matching the original notebooks:
+
+    prototype1  simulated=prototype1_senet_vggf2_from_lensed_v303/latestEpoch_59.tar
+                standard SENet weights = senet50_ft_weight.pkl
+    prototype2  simulated=prototype2_senet_vggf2_from_lensed_v303/latestEpoch_56.tar
+                standard SENet weights = senet50_scratch_weight.pkl
 
 Usage:
     python experiments/scripts/final_tables/eval_5fold.py \
-        --eval-type complete \
+        --eval-set prototype1 --eval-type complete \
         --file-root $LENSLESS_DATASET_EVAL_ROOT/flatface_detected_104 \
         --variants standard simulated lfd
 
@@ -35,6 +43,21 @@ from release_tools.paths import make_path_defaults  # noqa: E402
 
 PATHS = make_path_defaults(REPO_ROOT)
 
+# Per-prototype settings: the simulated checkpoint and the standard-baseline
+# SENet-50 weights both differ between prototypes (see module docstring).
+EVAL_SETS = {
+    "prototype1": {
+        "folds_subdir": "prototype1_5folds",
+        "simulated_ckpt": "prototype1_senet_vggf2_from_lensed_v303/latestEpoch_59.tar",
+        "standard_senet": "senet50_ft_weight.pkl",
+    },
+    "prototype2": {
+        "folds_subdir": "prototype2_5folds",
+        "simulated_ckpt": "prototype2_senet_vggf2_from_lensed_v303/latestEpoch_56.tar",
+        "standard_senet": "senet50_scratch_weight.pkl",
+    },
+}
+
 REGISTRY = {
     "standard": {
         "label": "Standard",
@@ -43,7 +66,7 @@ REGISTRY = {
     },
     "simulated": {
         "label": "Simulated",
-        "ckpt": "prototype1_senet_vggf2_from_lensed_v303/latestEpoch_59.tar",
+        "ckpt": None,  # resolved per --eval-set from EVAL_SETS
         "load_senet_weights": False,
     },
     "lfd": {
@@ -56,10 +79,12 @@ REGISTRY = {
 
 def parse_args():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--eval-set", choices=sorted(EVAL_SETS), default="prototype1",
+                        help="Which prototype's 5-fold splits / simulated ckpt / standard weights to use.")
     parser.add_argument("--eval-type", default="complete",
-                        help="5-fold split family under data/file_lists/evaluations/prototype1_5folds/.")
+                        help="5-fold split family under data/file_lists/evaluations/<eval-set>_5folds/.")
     parser.add_argument("--folds-dir", default=None,
-                        help="Explicit folds directory; default resolves from --eval-type.")
+                        help="Explicit folds directory; default resolves from --eval-set/--eval-type.")
     parser.add_argument("--num-folds", type=int, default=5)
     parser.add_argument("--file-root", required=True,
                         help="Root of the detected/cropped face images (e.g. .../flatface_detected_104/).")
@@ -70,8 +95,9 @@ def parse_args():
                             help=f"Override checkpoint for the '{v}' variant.")
     parser.add_argument("--recog-model-root", default=PATHS.recog_model_root)
     parser.add_argument("--senet-weights", default=None,
-                        help="SENet-50 VGGFace2 weight pkl for the standard variant "
-                             "(default: <model_root>/init_models/senet50/senet50_ft_weight.pkl).")
+                        help="Override SENet-50 VGGFace2 weight pkl for the standard variant "
+                             "(default per --eval-set: prototype1=senet50_ft_weight.pkl, "
+                             "prototype2=senet50_scratch_weight.pkl).")
     parser.add_argument("--results-root", default=os.path.join(PATHS.roc_root, "5fold"))
     parser.add_argument("--batch-size", type=int, default=4)
     parser.add_argument("--num-workers", type=int, default=4)
@@ -100,19 +126,23 @@ def main():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Device: {device}")
 
+    eval_set_cfg = EVAL_SETS[args.eval_set]
+
     folds_dir = args.folds_dir or str(
-        REPO_ROOT / "data" / "file_lists" / "evaluations" / "prototype1_5folds" / args.eval_type)
+        REPO_ROOT / "data" / "file_lists" / "evaluations" / eval_set_cfg["folds_subdir"] / args.eval_type)
     fold_files = [os.path.join(folds_dir, f"fold_{k + 1}.txt") for k in range(args.num_folds)]
     for fp in fold_files:
         if not os.path.exists(fp):
             sys.exit(f"Missing fold file: {fp}")
+    print(f"Eval set : {args.eval_set}")
     print(f"Found {args.num_folds} fold files in {folds_dir}")
 
-    results_root = os.path.join(args.results_root, args.eval_type)
+    results_root = os.path.join(args.results_root, args.eval_set, args.eval_type)
     os.makedirs(results_root, exist_ok=True)
 
+    # Standard-baseline SENet weights differ per prototype (see EVAL_SETS).
     senet_weights = args.senet_weights or os.path.join(
-        PATHS.model_root, "init_models", "senet50", "senet50_ft_weight.pkl")
+        PATHS.model_root, "init_models", "senet50", eval_set_cfg["standard_senet"])
 
     def load_extractor(ckpt_path, load_senet):
         ckpt_recog = torch.load(ckpt_path, map_location=device)
@@ -191,8 +221,10 @@ def main():
     all_results = {}
     for variant in args.variants:
         cfg = REGISTRY[variant]
+        # The simulated checkpoint is prototype-specific; others come from REGISTRY.
+        default_ckpt = eval_set_cfg["simulated_ckpt"] if variant == "simulated" else cfg["ckpt"]
         ckpt_path = getattr(args, f"checkpoint_{variant}".replace("-", "_")) or \
-            os.path.join(args.recog_model_root, cfg["ckpt"])
+            os.path.join(args.recog_model_root, default_ckpt)
         print(f"\n===== Model: {cfg['label']} =====")
         print(f"Checkpoint: {ckpt_path}")
 

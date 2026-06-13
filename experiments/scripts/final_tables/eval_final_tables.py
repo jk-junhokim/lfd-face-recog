@@ -68,6 +68,15 @@ VARIANT_LABELS = {
     "fcfd-closed": "FCFD-Closed",
 }
 
+# Standard-baseline SENet-50 weights differ per eval set, matching the original
+# notebooks: prototype2 used the from-scratch VGGFace2 weights, prototype1/mla
+# used the fine-tuned weights.
+STANDARD_SENET_WEIGHTS = {
+    "prototype1": "senet50_ft_weight.pkl",
+    "prototype2": "senet50_scratch_weight.pkl",
+    "mla": "senet50_ft_weight.pkl",
+}
+
 
 def parse_args():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -86,8 +95,9 @@ def parse_args():
     parser.add_argument("--pairs-file", default=None,
                         help="Explicit pair file; default resolves from --eval-set/--eval-type.")
     parser.add_argument("--senet-weights", default=None,
-                        help="SENet-50 VGGFace2 weight pkl for the standard variant "
-                             "(default: <model_root>/init_models/senet50/senet50_ft_weight.pkl).")
+                        help="Override SENet-50 VGGFace2 weight pkl for the standard variant "
+                             "(default per --eval-set: prototype1/mla=senet50_ft_weight.pkl, "
+                             "prototype2=senet50_scratch_weight.pkl).")
     parser.add_argument("--results-root", default=os.path.join(PATHS.roc_root, "final_tables"),
                         help="Where to save the metrics pickle.")
     parser.add_argument("--batch-size", type=int, default=4)
@@ -150,8 +160,10 @@ def main():
     ut.my_load_state_dict(recog_model, ckpt_recog["pe_state_dict"])
 
     if args.variant == "standard":
+        # The standard baseline's SENet-50 weights are eval-set-specific.
+        default_senet = STANDARD_SENET_WEIGHTS.get(args.eval_set, "senet50_ft_weight.pkl")
         senet_weights = args.senet_weights or os.path.join(
-            PATHS.model_root, "init_models", "senet50", "senet50_ft_weight.pkl")
+            PATHS.model_root, "init_models", "senet50", default_senet)
         print(f"Standard baseline: loading SENet weights {senet_weights}")
         ut.senet_load_state_dict(recog_model.recog_model, senet_weights)
 

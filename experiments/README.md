@@ -30,8 +30,28 @@ splits), all three variants in one run, with the mean-ROC band figure:
 
 ```bash
 python experiments/scripts/final_tables/eval_5fold.py \
-    --eval-type complete \
+    --eval-set prototype1 --eval-type complete \
     --file-root $LENSLESS_DATASET_EVAL_ROOT/flatface_detected_104
+```
+
+- `--eval-set` `prototype1` or `prototype2`. This selects the 5-fold splits
+  (`<eval-set>_5folds/`), the prototype-specific simulated checkpoint, and the
+  prototype-specific standard-baseline SENet weights (prototype1 →
+  `senet50_ft_weight.pkl`, prototype2 → `senet50_scratch_weight.pkl`).
+- `--eval-type` one of `complete`, `easy` (indoor-easy), `indoor` (indoor-all),
+  `outdoor`, `hard`.
+
+## Oracle upper bound — webcam/lensed pairs (`scripts/final_tables/eval_oracle_webcam.py`)
+
+Best-case "if you had a normal camera" upper bound: the standard detector +
+recognizer run on the clean **webcam (lensed)** image of each face, over the
+*same* 5-fold pair splits as `eval_5fold.py` (directly comparable to the
+standard/simulated/LFD rows):
+
+```bash
+python experiments/scripts/final_tables/eval_oracle_webcam.py \
+    --eval-set prototype1 --eval-type complete \
+    --file-root $LENSLESS_DATASET_ROOT/webcam_104
 ```
 
 ## Real-to-standard gap (`scripts/real_to_standard/eval_real_to_standard.py`)
