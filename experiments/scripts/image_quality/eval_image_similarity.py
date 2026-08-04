@@ -18,8 +18,8 @@ Extra dependencies: lpips, dreamsim, contextual_loss
 Usage:
     python experiments/scripts/image_quality/eval_image_similarity.py \
         --naming lfd \
-        --recon-root $LENSLESS_DATASET_EVAL_ROOT/flatface_detected_104 \
-        --standard-root $LENSLESS_DATASET_EVAL_ROOT/webcam_detected_104 \
+        --recon-root $LENSLESS_DATASET_EVAL_ROOT/proto1_detected \
+        --standard-root $LENSLESS_DATASET_EVAL_ROOT/webcam_detected \
         --pairs-file data/file_lists/evaluations/flatface/easy.txt
 """
 

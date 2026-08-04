@@ -22,8 +22,8 @@ Model variants (--variant, override with --checkpoint):
 Usage:
     python experiments/scripts/real_to_standard/eval_real_to_standard.py \
         --eval-set flatface --eval-type easy --variant lfd \
-        --lensless-root $LENSLESS_DATASET_EVAL_ROOT/flatface_detected_104 \
-        --standard-root $LENSLESS_DATASET_EVAL_ROOT/webcam_detected_104
+        --lensless-root $LENSLESS_DATASET_EVAL_ROOT/proto1_detected \
+        --standard-root $LENSLESS_DATASET_EVAL_ROOT/webcam_detected
 """
 
 import os

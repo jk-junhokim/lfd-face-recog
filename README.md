@@ -78,6 +78,40 @@ detect and recog roots all default to it). PSFs (`data/psf/`) and file lists
 back automatically to the bundled tiffs
 (`shared/utils.py:resolve_psf_path`), so no manual path edits are needed.
 
+### LFD dataset layout
+
+The released dataset (`LFD_Final_Dataset`, ~139 GB) is organised per prototype
+and per modality; see its own `README.md` for the full description.
+
+```
+$LENSLESS_DATASET_ROOT/
+  proto1/{meas,recon,webcam}/<id>/*.png   # 104 subjects, 103 / 5.9 / 7.9 GB
+  proto2/{meas,recon}/<id>/*.png          #   7 subjects,  12 / 0.35 GB
+  binary_cam/{meas,recon}/<id>/*.png      #   4 subjects, 9.3 / 0.21 GB
+```
+
+Folder names here map onto the identifiers the code uses. Subject ids are
+per-prototype and do not correspond across prototypes.
+
+| Dataset folder | Code `--preset` / `--eval-set` / pair files | PSF |
+|---|---|---|
+| `proto1`     | `prototype1` | `psf_30cm_flatlens-v2_y16.tiff` (+ color calib) |
+| `proto2`     | `prototype2` | `psf_30cm_flatlens-v1_y16.tiff` |
+| `binary_cam` | `mla`        | `psf_mla.tiff` |
+
+Two caveats when reproducing the tables:
+
+- Only `proto1` has lensed (webcam) references, so the oracle, real-to-standard
+  and image-quality evaluations are `proto1`-only.
+- The release ships full-frame images. `eval_5fold.py` and
+  `eval_final_tables.py` expect **cropped detected faces** in `--file-root`,
+  not `proto1/recon`; generate them once with
+  `data/split_generation/generate_annotations.py` and the detector checkpoint.
+
+Pair files under `data/file_lists/evaluations/` store paths relative to a
+modality root (`70/meas_122.png`), so the same pair file works against
+`proto1/meas` or `proto1/recon`.
+
 ### Checkpoint folder layout
 
 Place each checkpoint in its own subfolder named exactly as referenced by the
@@ -156,7 +190,7 @@ model selection (lfd / simulated / standard / fcfd-*). Full instructions:
 # headline 5-fold verification numbers
 python experiments/scripts/final_tables/eval_5fold.py \
     --eval-type complete \
-    --file-root $LENSLESS_DATASET_EVAL_ROOT/flatface_detected_104
+    --file-root $LENSLESS_DATASET_EVAL_ROOT/proto1_detected
 ```
 
 ### 5. Visualization (`visualization/`)

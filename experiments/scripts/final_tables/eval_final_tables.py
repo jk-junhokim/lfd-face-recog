@@ -24,7 +24,7 @@ reconstructed-faces dataset root:
 Usage:
     python experiments/scripts/final_tables/eval_final_tables.py \
         --eval-set prototype1 --eval-type hard --variant lfd \
-        --file-root $LENSLESS_DATASET_EVAL_ROOT/flatface_detected_104
+        --file-root $LENSLESS_DATASET_EVAL_ROOT/proto1_detected
 """
 
 import os
@@ -91,7 +91,7 @@ def parse_args():
                         help="Root for registry checkpoints (LENSLESS_RECOG_MODEL_ROOT).")
     parser.add_argument("--file-root", required=True,
                         help="Root of the detected/cropped face images for this eval set "
-                             "(e.g. .../flatface_detected_104/).")
+                             "(e.g. .../proto1_detected/), NOT proto1/recon.")
     parser.add_argument("--pairs-file", default=None,
                         help="Explicit pair file; default resolves from --eval-set/--eval-type.")
     parser.add_argument("--senet-weights", default=None,

@@ -11,7 +11,7 @@ Raw captures flow through four steps before training/evaluation:
 
 ```
 raw session captures (named per participant)
-  └─ 1. reindex_captures.py        → numbered dataset  <root>/flatface_104/<id>/meas_*.png
+  └─ 1. reindex_captures.py        → numbered dataset  <root>/proto1/meas/<id>/meas_*.png
        └─ 2. generate_reconstructions.py → reconstructed faces <root>/.../recon_*.png
        └─ 3. generate_annotations.py     → training annotation txts (file_lists/train_lists)
        └─ 4. generate_verification_pairs.py / split_5folds.py
@@ -32,7 +32,7 @@ external JSON file that is **never committed** (see
 python data/list_generation/reindex_captures.py \
     --indoor-root <captures>/data_captures_indoor \
     --outdoor-root <captures>/data_captures_outdoor \
-    --output-root $LENSLESS_DATASET_ROOT/flatface_104 \
+    --output-root $LENSLESS_DATASET_ROOT/proto1/meas \
     --subject-map subject_map.json \
     --prefix meas --expected-count 188
 
@@ -59,8 +59,8 @@ python data/list_generation/generate_reconstructions.py \
     --preset prototype1 \
     --checkpoint $LENSLESS_RECON_MODEL_ROOT/<flatnet_prototype1_experiment>/best.tar \
     --psf data/psf/psf_30cm_flatlens-v2_y16.tiff \
-    --input-root $LENSLESS_DATASET_ROOT/flatface_104 \
-    --output-root $LENSLESS_DATASET_ROOT/flatface_fnrecons_colorcalib
+    --input-root $LENSLESS_DATASET_ROOT/proto1/meas \
+    --output-root $LENSLESS_DATASET_ROOT/proto1/recon
 ```
 
 The prototype1 color calibration matrix ships with this repository:
@@ -75,7 +75,7 @@ Runs a trained FlatRCNN detector over the dataset and writes annotation rows
 python data/split_generation/generate_annotations.py \
     --detect-checkpoint $LENSLESS_DETECT_MODEL_ROOT/<flatrcnn_prototype1_experiment>/best.tar \
     --psf data/psf/psf_30cm_flatlens-v2_y16.tiff \
-    --dataset-root $LENSLESS_DATASET_ROOT/flatface_104 \
+    --dataset-root $LENSLESS_DATASET_ROOT/proto1/meas \
     --subjects 1-30,75-104 \
     --output data/file_lists/train_lists/flatface60ids_annots.txt
 

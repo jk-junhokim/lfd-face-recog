@@ -17,7 +17,7 @@ webcam image is missing are skipped (matching the original notebook).
 Usage:
     python experiments/scripts/final_tables/eval_oracle_webcam.py \
         --eval-set prototype1 --eval-type complete \
-        --file-root $LENSLESS_DATASET_ROOT/webcam_104
+        --file-root $LENSLESS_DATASET_ROOT/proto1/webcam
 """
 
 import os
@@ -53,7 +53,7 @@ def parse_args():
     parser.add_argument("--folds-dir", default=None)
     parser.add_argument("--num-folds", type=int, default=5)
     parser.add_argument("--file-root", required=True,
-                        help="Root of the webcam (lensed) images, e.g. .../webcam_104/.")
+                        help="Root of the webcam (lensed) images, e.g. .../proto1/webcam/. proto1 only — proto2 and binary_cam have no lensed reference captures.")
     parser.add_argument("--detect-checkpoint", default=None,
                         help=f"Override; default <detect-model-root>/{DEFAULT_DETECT_CKPT}.")
     parser.add_argument("--recog-checkpoint", default=None,

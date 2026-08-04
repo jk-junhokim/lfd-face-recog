@@ -17,7 +17,7 @@ prototype (selected with --eval-set), exactly matching the original notebooks:
 Usage:
     python experiments/scripts/final_tables/eval_5fold.py \
         --eval-set prototype1 --eval-type complete \
-        --file-root $LENSLESS_DATASET_EVAL_ROOT/flatface_detected_104 \
+        --file-root $LENSLESS_DATASET_EVAL_ROOT/proto1_detected \
         --variants standard simulated lfd
 
 Per-variant checkpoints default to the published registry under
@@ -87,7 +87,7 @@ def parse_args():
                         help="Explicit folds directory; default resolves from --eval-set/--eval-type.")
     parser.add_argument("--num-folds", type=int, default=5)
     parser.add_argument("--file-root", required=True,
-                        help="Root of the detected/cropped face images (e.g. .../flatface_detected_104/).")
+                        help="Root of the detected/cropped face images, NOT proto1/recon (e.g. .../proto1_detected/). Generate with data/split_generation/generate_annotations.py.")
     parser.add_argument("--variants", nargs="+", choices=sorted(REGISTRY),
                         default=["standard", "simulated", "lfd"])
     for v in sorted(REGISTRY):
