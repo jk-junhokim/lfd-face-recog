@@ -1,0 +1,5 @@
+{
+  "_comment": "Copy to subject_map.json and fill with your capture-session folder names. Participant names must never be committed; subject_map.json is gitignored.",
+  "example_subject_a": 1,
+  "example_subject_b": 2
+}

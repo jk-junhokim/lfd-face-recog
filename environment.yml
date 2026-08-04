@@ -1,0 +1,27 @@
+# Install torch/torchvision FIRST, matching your CUDA driver (see README),
+# then: conda env update -n lfd-lensless -f environment.yml
+# torch is intentionally omitted here so this file never overrides a working,
+# CUDA-matched torch build with a mismatched wheel.
+name: lfd-lensless
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - numpy
+      - scipy
+      - scikit-learn
+      - scikit-image
+      - opencv-python
+      - matplotlib
+      - tqdm
+      - tensorboard
+      - pytz
+      - lpips
+      - natsort
+      - kornia
+      - jupyter
+      # image-quality experiments only (Table 3)
+      - dreamsim
+      # contextual loss: pip install git+https://github.com/S-aiueo32/contextual_loss_pytorch.git
