@@ -9,6 +9,24 @@ import matplotlib.pyplot as plt
 import cv2
 import random
 
+
+def resolve_psf_path(psf_path):
+    """Resolve a (possibly stale/relative) PSF path to a usable file.
+
+    Training checkpoints bake in the PSF path used at train time, e.g.
+    ``data/psf_30cm_flatlens-v1_y16.tiff``. When that exact path does not
+    exist on the current machine, fall back to the PSF tiff bundled with the
+    repository under ``data/psf/<basename>`` so inference/eval run from the
+    repo defaults without manual path surgery.
+    """
+    if psf_path and os.path.exists(psf_path):
+        return psf_path
+    repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    candidate = os.path.join(repo_root, "data", "psf", os.path.basename(str(psf_path)))
+    if os.path.exists(candidate):
+        return candidate
+    return psf_path
+
 # from skimage.metrics import peak_signal_noise_ratio as psnr
 # from pytorch_msssim import ssim
 # from einops import rearrange

@@ -212,12 +212,12 @@ def main():
 
 	savedir = os.path.join(save_m, opt.saveModelRoot)
 	if not os.path.exists(savedir):
-		os.mkdir(savedir)
+		os.makedirs(savedir, exist_ok=True)
 
 	# Directory for saving TensorBoard data
 	logdir = os.path.join(savedir, "tensorboard")
 	if not os.path.exists(logdir):
-		os.mkdir(logdir)
+		os.makedirs(logdir, exist_ok=True)
 
 	opt.savedir = savedir
 	opt.logdir = logdir

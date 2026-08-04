@@ -35,52 +35,74 @@ This repository contains everything needed to reproduce the paper pipeline:
 
 ## Setup
 
-```bash
-conda env create -f environment.yml
-conda activate lfd-lensless
-```
-
-or manually:
+Install PyTorch **first**, matching your NVIDIA driver (a wheel built for a
+newer CUDA toolkit than the driver imports fine but silently falls back to CPU).
+Pick the right index from [pytorch.org](https://pytorch.org); the pipeline was
+validated on `torch 2.0.1+cu117`.
 
 ```bash
 conda create -n lfd-lensless python=3.10 -y
 conda activate lfd-lensless
-pip install torch torchvision numpy scipy scikit-learn scikit-image \
-    opencv-python matplotlib tqdm tensorboard pytz lpips natsort jupyter
+
+# 1. PyTorch (CUDA-matched). Example for CUDA 11.7:
+pip install torch==2.0.1 torchvision --index-url https://download.pytorch.org/whl/cu117
+python -c "import torch; assert torch.cuda.is_available(); print(torch.__version__)"
+
+# 2. Everything else:
+conda env update -n lfd-lensless -f environment.yml
 ```
 
-The image-quality experiment (Table 3) additionally needs:
+Table 3 (image quality) additionally needs `dreamsim` and
+`pip install git+https://github.com/S-aiueo32/contextual_loss_pytorch.git`.
+
+## Data and Checkpoints
+
+The repository contains everything except three items, which are distributed
+separately for size/privacy and located via environment variables:
+
+| Item | Env var | Notes |
+|---|---|---|
+| LFD (FlatFace) dataset | `LENSLESS_DATASET_ROOT` | request via project page |
+| Model checkpoints (one folder) | `LENSLESS_CHECKPOINT_ROOT` | ~10 GB; see manifest below |
+| Third-party datasets (LFW, WIDER FACE, MIRFLICKR, VGGFace2/IJBC) | `LENSLESS_DATASET_ROOT` | public; see [`data/README.md`](data/README.md) |
 
 ```bash
-pip install dreamsim
-pip install git+https://github.com/S-aiueo32/contextual_loss_pytorch.git
+export LENSLESS_DATASET_ROOT=/path/to/lfd_data        # holds the LFD dataset + LFW etc.
+export LENSLESS_CHECKPOINT_ROOT=/path/to/checkpoints  # the single checkpoint folder
 ```
 
-## Data and Model Access
+Keep the checkpoint folder next to the dataset for easy navigation. All
+checkpoints resolve from the one `LENSLESS_CHECKPOINT_ROOT` folder (recon,
+detect and recog roots all default to it). PSFs (`data/psf/`) and file lists
+(`data/file_lists/`) ship in the repo; PSF paths baked into checkpoints fall
+back automatically to the bundled tiffs
+(`shared/utils.py:resolve_psf_path`), so no manual path edits are needed.
 
-The FlatFace capture dataset (raw lensless measurements, reconstructions,
-lensed reference images), PSF calibration files, and trained model
-checkpoints are distributed separately for privacy and size reasons.
+### Checkpoint folder layout
 
-> **Request access through the project page: [link coming soon]**
+Place each checkpoint in its own subfolder named exactly as referenced by the
+code (the loaded file is shown):
 
-Participant-identifying files (`subject_map.json`, attribute maps) are never
-part of this repository; only templates are committed.
-
-After receiving the data, point the code at it with environment variables
-(defaults resolve to `./artifacts/` inside the repo):
-
-```bash
-export LENSLESS_ARTIFACTS_ROOT=/path/to/artifacts      # base for everything below
-export LENSLESS_MODEL_ROOT=$LENSLESS_ARTIFACTS_ROOT/models
-export LENSLESS_DATASET_ROOT=$LENSLESS_ARTIFACTS_ROOT/datasets
-export LENSLESS_DATASET_EVAL_ROOT=$LENSLESS_DATASET_ROOT
-export LENSLESS_RECON_MODEL_ROOT=$LENSLESS_MODEL_ROOT/recon
-export LENSLESS_DETECT_MODEL_ROOT=$LENSLESS_MODEL_ROOT/detect
-export LENSLESS_RECOG_MODEL_ROOT=$LENSLESS_MODEL_ROOT/recog
-export LENSLESS_ROC_ROOT=$LENSLESS_ARTIFACTS_ROOT/recon_evals
-export LENSLESS_SAVE_ROOT=$LENSLESS_ARTIFACTS_ROOT/runs
 ```
+$LENSLESS_CHECKPOINT_ROOT/
+  init_models/senet50/senet50_ft_weight.pkl  # SENet-50 init (also senet50_scratch_weight.pkl)
+  # reconstruction (FlatNet)
+  <flatnet_recon_experiment>/best.tar
+  # detection (FlatRCNN)
+  <flatrcnn_detect_experiment>/best.tar
+  # recognition (FlatSENet) — verification / 5-fold / final tables
+  lensed_senet_vggf2_from_scratch_v100/best.tar
+  flatface_senet_60idsfull_finetuned_from_lensed_v100/best.tar
+  prototype1_senet_vggf2_from_lensed_v303/latestEpoch_59.tar
+  prototype2_senet_vggf2_from_lensed_v303/latestEpoch_56.tar
+  jasper_v100/latestEpoch_49.tar
+  jasper_v101_flatnetrecons/best.tar
+  mla_v100/latestEpoch_59.tar
+```
+
+> Subfolder names must match the `--variant`/registry entries in `experiments/`
+> and the command templates; override any individual one with the script's
+> `--checkpoint-*` flags.
 
 ## Pipeline
 
@@ -110,9 +132,11 @@ python training/s2_main/main_detection.py --help
 python training/s2_main/main_verification.py --help
 ```
 
-Both entry points support multi-GPU DDP training and resume from
-checkpoints; defaults resolve through the environment variables above.
-Curated runnable command templates: `training/commands/*.sh`.
+Both entry points support multi-GPU DDP training and resume from checkpoints.
+Several flags are required and are **not** the argparse defaults (frozen recon,
+LPIPS perceptual loss, PSF-matching geometry) — use the runnable templates
+`training/commands/train_{detection,verification}_example.sh`, documented in
+[`training/commands/README.md`](training/commands/README.md).
 
 ### 3. Inference / verification evaluation (`inference/`)
 

@@ -52,7 +52,7 @@ class SimulateFromReal(nn.Module):
 		self.sceneH, self.sceneW = scene_size[0], scene_size[1]
 		self.fullmeasH, self.fullmeasW = full_meas[0], full_meas[1]
 		
-		psf = cv2.imread(opt.psf_path, -1) / 65535.0
+		psf = cv2.imread(resolve_psf_path(opt.psf_path), -1) / 65535.0
 		# ut.mprint(f"## PSF Shape: {psf.shape}")
   
 		# DEBAYER

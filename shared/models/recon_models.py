@@ -44,7 +44,7 @@ class FlatNet(nn.Module):
 		self.opt = opt
 		self.estimateH, self.estimateW = opt.estimateH, opt.estimateW
 		
-		psf = cv2.imread(opt.psf_path, -1) / 65535.0 # (3000, 4000)
+		psf = cv2.imread(resolve_psf_path(opt.psf_path), -1) / 65535.0 # (3000, 4000)
 		psf_rgb = debayer(psf, opt.bayer_pattern)
 		psf_rgb = psf_rgb / np.max(psf_rgb, axis=(0, 1), keepdims=True)
 		psf_tensor = torch.from_numpy(psf_rgb).permute(2, 0, 1)[None, ::].float()
@@ -128,7 +128,7 @@ class LowRankFlatNet(nn.Module):
 		self.opt = opt
 		self.estimateH, self.estimateW = opt.estimateH, opt.estimateW
 		
-		psf = cv2.imread(opt.psf_path,-1) / 65535.0
+		psf = cv2.imread(resolve_psf_path(opt.psf_path), -1) / 65535.0
 		psf_rgb = debayer(psf,opt.bayer_pattern)
 		psf_rgb = psf_rgb / np.max(psf_rgb,axis=(0,1),keepdims=True)
 		psf_tensor = torch.from_numpy(psf_rgb).permute(2,0,1)[None,::].float()
@@ -198,7 +198,7 @@ class FlatResUNet(nn.Module):
 		self.opt = opt
 		self.estimateH, self.estimateW = opt.estimateH, opt.estimateW
 		
-		psf = cv2.imread(opt.psf_path, -1) / 65535.0
+		psf = cv2.imread(resolve_psf_path(opt.psf_path), -1) / 65535.0
 		psf_rgb = debayer(psf, opt.bayer_pattern)
 		psf_rgb = psf_rgb / np.max(psf_rgb, axis=(0, 1), keepdims=True)
 		psf_tensor = torch.from_numpy(psf_rgb).permute(2, 0, 1)[None, ::].float()
@@ -250,7 +250,7 @@ class FlatNetColorCalib(nn.Module):
 		self.opt = opt
 		self.estimateH, self.estimateW = opt.estimateH, opt.estimateW
 		
-		psf = cv2.imread(opt.psf_path, -1) / 65535.0
+		psf = cv2.imread(resolve_psf_path(opt.psf_path), -1) / 65535.0
 		psf_rgb = debayer(psf, opt.bayer_pattern)
   
 		# prototype1 color calibration matrix shipped with the repository

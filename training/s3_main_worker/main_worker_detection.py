@@ -118,6 +118,11 @@ def main_worker_detection(gpu=None, ngpus_per_node=None, opt=None):
 	else:
 		vgg = None
 
+	# Detection training trains the detector over a frozen reconstruction and
+	# does not use an adversarial discriminator (trainer_detection ignores wta).
+	# Keep `dis` defined so the wta>0 guards below never hit an unbound name.
+	dis = None
+
 	# For VGGFace2 dataset
 	# num_vgg_classes = 8631
 
@@ -255,7 +260,7 @@ def main_worker_detection(gpu=None, ngpus_per_node=None, opt=None):
 		if opt.wtp > 0 and ((opt.percept_loss == 'VGG') or (opt.percept_loss == 'LPIPS')):
 			vgg = vgg.to(device) # Loss function, LPIPS
    
-		if opt.wta > 0: # TODO: What is this
+		if opt.wta > 0 and dis is not None:
 			dis = dis.to(device)
 		
 		print(f"fwdsep is on device: {next(fwdsep.parameters()).device}")
@@ -273,7 +278,7 @@ def main_worker_detection(gpu=None, ngpus_per_node=None, opt=None):
 			if opt.wtp > 0 and ((opt.percept_loss == 'VGG') or (opt.percept_loss == 'LPIPS')):
 				vgg = nn.DataParallel(vgg, device_ids=[int(gpu.split(':')[1]) for gpu in device_ids])
     
-			if opt.wta > 0:
+			if opt.wta > 0 and dis is not None:
 				dis = nn.DataParallel(dis, device_ids=[int(gpu.split(':')[1]) for gpu in device_ids])
 
 	print("GPU Set.")

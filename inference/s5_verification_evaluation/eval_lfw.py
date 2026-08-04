@@ -5,12 +5,12 @@ import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-if str(REPO_ROOT) not in sys.path:
-    sys.path.insert(0, str(REPO_ROOT))
-if str(REPO_ROOT / "shared") not in sys.path:
-    sys.path.insert(0, str(REPO_ROOT / "shared"))
-if str(REPO_ROOT / "inference" / "resnet-face-pytorch") not in sys.path:
-    sys.path.insert(0, str(REPO_ROOT / "inference" / "resnet-face-pytorch"))
+# Inserted in reverse-priority order: `shared/` must come before
+# `resnet-face-pytorch/`, whose top-level `models.py` would otherwise shadow
+# the `shared/models/` package.
+for _p in (REPO_ROOT / "inference" / "resnet-face-pytorch", REPO_ROOT / "shared", REPO_ROOT):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 
 from release_tools.paths import make_path_defaults
 
@@ -100,8 +100,8 @@ def main():
     
     args = parser.parse_args()
 
-    ckpt_path = args.file_root + args.expt_name + '/'+ args.model_name
-    ckpt_recog_path = args.file_root + args.expt_recog_name + '/'+ args.model_name
+    ckpt_path = osp.join(args.file_root, args.expt_name, args.model_name)
+    ckpt_recog_path = osp.join(args.file_root, args.expt_recog_name, args.model_name)
     
 
     class Extractor(nn.Module):

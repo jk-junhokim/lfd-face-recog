@@ -4,9 +4,10 @@ Command-line evaluation scripts reproducing the paper tables. Model selection
 is explicit through `--variant` flags — no code editing required to switch
 between the published models.
 
-All scripts resolve checkpoints against `LENSLESS_RECOG_MODEL_ROOT`
-(see the top-level README for environment configuration) and save ROC metric
-pickles under `LENSLESS_ROC_ROOT` for the visualization stage.
+All scripts resolve checkpoints against `LENSLESS_RECOG_MODEL_ROOT`, which
+defaults to the single `LENSLESS_CHECKPOINT_ROOT` folder (see the top-level
+README), and save ROC metric pickles under `LENSLESS_ROC_ROOT` for the
+visualization stage.
 
 ## Final tables — single split (`scripts/final_tables/eval_final_tables.py`)
 

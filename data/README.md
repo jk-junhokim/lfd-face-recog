@@ -1,8 +1,9 @@
 # Data Preparation
 
-All data preparation steps are command-line scripts. The raw capture data,
-PSF calibration tiffs, and trained model checkpoints are distributed
-separately — see the data access section of the top-level README.
+All data preparation steps are command-line scripts. The PSF calibration tiffs
+ship with the repo under `data/psf/`; the raw capture data and trained model
+checkpoints are distributed separately — see the data access section of the
+top-level README.
 
 ## Pipeline Overview
 
@@ -57,7 +58,7 @@ reconstructions. Presets pin the exact settings used for each prototype:
 python data/list_generation/generate_reconstructions.py \
     --preset prototype1 \
     --checkpoint $LENSLESS_RECON_MODEL_ROOT/<flatnet_prototype1_experiment>/best.tar \
-    --psf <psf_root>/psf_30cm_flatlens-v2_y16.tiff \
+    --psf data/psf/psf_30cm_flatlens-v2_y16.tiff \
     --input-root $LENSLESS_DATASET_ROOT/flatface_104 \
     --output-root $LENSLESS_DATASET_ROOT/flatface_fnrecons_colorcalib
 ```
@@ -73,7 +74,7 @@ Runs a trained FlatRCNN detector over the dataset and writes annotation rows
 ```bash
 python data/split_generation/generate_annotations.py \
     --detect-checkpoint $LENSLESS_DETECT_MODEL_ROOT/<flatrcnn_prototype1_experiment>/best.tar \
-    --psf <psf_root>/psf_30cm_flatlens-v2_y16.tiff \
+    --psf data/psf/psf_30cm_flatlens-v2_y16.tiff \
     --dataset-root $LENSLESS_DATASET_ROOT/flatface_104 \
     --subjects 1-30,75-104 \
     --output data/file_lists/train_lists/flatface60ids_annots.txt

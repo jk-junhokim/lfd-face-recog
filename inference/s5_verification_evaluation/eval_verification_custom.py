@@ -7,12 +7,12 @@ from pytz import timezone
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-if str(REPO_ROOT) not in sys.path:
-    sys.path.insert(0, str(REPO_ROOT))
-if str(REPO_ROOT / "shared") not in sys.path:
-    sys.path.insert(0, str(REPO_ROOT / "shared"))
-if str(REPO_ROOT / "inference" / "resnet-face-pytorch") not in sys.path:
-    sys.path.insert(0, str(REPO_ROOT / "inference" / "resnet-face-pytorch"))
+# Inserted in reverse-priority order: `shared/` must come before
+# `resnet-face-pytorch/`, whose top-level `models.py` would otherwise shadow
+# the `shared/models/` package.
+for _p in (REPO_ROOT / "inference" / "resnet-face-pytorch", REPO_ROOT / "shared", REPO_ROOT):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 
 from release_tools.logging_utils import Logger
 from release_tools.paths import make_path_defaults
@@ -136,9 +136,9 @@ def main():
     #########################
     ## 1. Checkpoint Paths ##
     #########################
-    ckpt_recon_path = args.file_root_recon + args.ckpt_recon_name + '/' + args.model_best
-    ckpt_detect_path = args.file_root_detect + args.ckpt_detect_name + '/' + args.model_best
-    ckpt_recog_path = args.file_root_recog + args.ckpt_recog_name + '/' + args.model_best
+    ckpt_recon_path = osp.join(args.file_root_recon, args.ckpt_recon_name, args.model_best)
+    ckpt_detect_path = osp.join(args.file_root_detect, args.ckpt_detect_name, args.model_best)
+    ckpt_recog_path = osp.join(args.file_root_recog, args.ckpt_recog_name, args.model_best)
     
     ut.mprint(f"## Reconstruction ckpt: {ckpt_recon_path}")
     ut.mprint(f"## Detection ckpt: {ckpt_detect_path}")

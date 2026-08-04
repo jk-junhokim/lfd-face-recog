@@ -25,6 +25,9 @@ PATHS = make_path_defaults(REPO_ROOT)
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../")))
 from s3_main_worker.main_worker_detection import *
+# Re-import after the wildcard import above: main_worker_detection defines a
+# legacy single-arg Logger that would otherwise shadow the release Logger.
+from release_tools.logging_utils import Logger
 
 # os.environ["CUDA_DEVICE_ORDER"] = "PCI_BUS_ID"
 
@@ -221,12 +224,12 @@ def main():
 
 	savedir = os.path.join(save_m, opt.saveModelRoot)
 	if not os.path.exists(savedir):
-		os.mkdir(savedir)
+		os.makedirs(savedir, exist_ok=True)
 
 	# Directory for saving TensorBoard data
 	logdir = os.path.join(savedir, "tensorboard")
 	if not os.path.exists(logdir):
-		os.mkdir(logdir)
+		os.makedirs(logdir, exist_ok=True)
 
 	opt.savedir = savedir
 	opt.logdir = logdir
